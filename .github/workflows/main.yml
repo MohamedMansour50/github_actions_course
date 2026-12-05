@@ -1,0 +1,19 @@
+name: First workflow
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  example-job:
+    runs-on: ubuntu-latest # this is running on a virtual machine with Ubuntu OS(provided by GitHub Actions)
+    steps:
+      - name: print a welcome message
+        run: echo "Hello, welcome to the first workflow!"
+
+      - name: checkout repository # this step is used to checkout the repository so that we can access the files in the repository from the virtual machine
+        uses: actions/checkout@v4.4
+
+      - name: list repository files # this step is used to list the files in the repository so that we can see the files in the repository from the virtual machine
+        run: ls -la
