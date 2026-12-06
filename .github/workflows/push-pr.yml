@@ -1,0 +1,22 @@
+on:
+    push:   #webhook-based trigger that runs the workflow when a push event occurs on the specified branches
+        branches:
+            - main
+            - "feature/**"  # this will trigger the workflow for any branch that starts with "feature/"
+        paths:
+            - "src/**"
+    pull_request:  #webhook-based trigger that runs the workflow when a pull request event occurs on the specified branches
+        branches:
+            - main
+            - "feature/**"  # this will trigger the workflow for any branch that starts with "feature/"
+jobs:
+    test:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Checkout code on repository
+              uses: actions/checkout@v4.2.2
+
+            - name: Run tests
+              run: npm test
+
+
