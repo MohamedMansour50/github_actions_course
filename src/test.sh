@@ -1,7 +1,8 @@
 #!/bin/bash
 #src/test.sh
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 EXPECTED="Hello, Test!"
-OUTPUT=$(node -e "console.log(require('.src/app')('Test'))")
+OUTPUT=$(node -e "console.log(require('${SCRIPT_DIR}/app')('Test'))")
 
 if [ "$OUTPUT" == "$EXPECTED" ]; then
     echo "Test passed!"
